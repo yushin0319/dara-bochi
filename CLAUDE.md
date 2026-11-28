@@ -7,7 +7,7 @@
 ## 技術スタック
 
 - **Backend**: Python 3.11+ / FastAPI / Uvicorn
-- **Frontend**: TypeScript / React 19 / Vite 6 / MUI v6 / PixiJS 8
+- **Frontend**: TypeScript / React 19 / Vite 8 / MUI v9 / PixiJS 8
 - **データ**: インメモリ変数（DB なし、再起動でリセット）
 - **デプロイ**: Render（BE: Docker, FE: Static Site）
 
@@ -18,7 +18,7 @@ dara-bochi/
 ├── backend/
 │   ├── app/main.py      # FastAPI（/add_time, /get_total）
 │   ├── Dockerfile
-│   └── pyproject.toml   # Poetry
+│   └── pyproject.toml   # uv（uv.lock）
 └── frontend/
     ├── src/
     │   ├── App.tsx       # タイマー + API 通信
@@ -32,18 +32,20 @@ dara-bochi/
 ```bash
 # Backend
 cd backend
-poetry install
-uvicorn app.main:app --reload --port 8000
+uv sync
+uv run uvicorn app.main:app --reload --port 8000
 
 # Frontend
 cd frontend
-npm install
-npm run dev          # localhost:5173
-npm run build
+bun install
+bun run dev          # localhost:5173
+bun run build
+bun run lint         # biome
 ```
 
 ## CI/CD
 
+- `ci.yml`: frontend の lint（Biome）/ tsc / build（bun）
 - `gemini-review.yml`: PR 自動レビュー
 - Render: push 時自動デプロイ（BE: Docker, FE: Vite build）
 
