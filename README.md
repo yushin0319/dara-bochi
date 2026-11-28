@@ -4,21 +4,9 @@
 
 ## スタック
 
-- Backend: Python 3.11–3.12 / FastAPI / slowapi（レート制限）/ uvicorn（uv 管理）
-- Frontend: TypeScript 7 / React 19 / Vite 8 / MUI v9 / PixiJS 8（`pixi.js` + `@pixi/react`、Canvas アニメ）/ axios / Biome v2 / Husky + lint-staged
+- Backend: Python / FastAPI / slowapi（レート制限）/ uvicorn（uv 管理）
+- Frontend: TypeScript / React / Vite / MUI / PixiJS（`pixi.js` + `@pixi/react`、Canvas アニメ）/ axios / Biome / Husky + lint-staged（bun 管理）
 - デプロイ: Render（BE: Docker / FE: Static Site）
-
-## 構成
-
-```
-backend/app/
-  main.py            FastAPI（POST /add_time / GET /get_total / レート制限）
-frontend/
-  src/
-    App.tsx          タイマー UI + API 通信
-    components/
-      BouncyBall.tsx  PixiJS で跳ねるボール
-```
 
 ## API
 

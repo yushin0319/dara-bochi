@@ -1,6 +1,6 @@
 # dara-bochi frontend
 
-タイマー UI の React アプリ（TypeScript 7 / React 19 / Vite 8 / MUI v9 / PixiJS 8）。構成・API・デプロイはルートの [README](../README.md) を参照。
+タイマー UI の React アプリ（TypeScript / React / Vite / MUI / PixiJS）。構成・API・デプロイはルートの [README](../README.md) を参照。
 
 Lint は ESLint ではなく Biome（`frontend/biome.json`）。
 
